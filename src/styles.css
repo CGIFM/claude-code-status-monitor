@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: transparent;
+    overflow: hidden;
+    -webkit-app-region: drag;
+}
+
+#status-container {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#status-container:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+}
+
+#character {
+    width: 50px;
+    height: 50px;
+    position: relative;
+}
+
+.character-body {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.head {
+    width: 18px;
+    height: 18px;
+    background: #4A90E2;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.body {
+    width: 15px;
+    height: 18px;
+    background: #4A90E2;
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 3px;
+}
+
+.arm {
+    width: 5px;
+    height: 15px;
+    background: #4A90E2;
+    position: absolute;
+    top: 18px;
+    border-radius: 3px;
+    transform-origin: top center;
+}
+
+.arm.left {
+    left: 8px;
+}
+
+.arm.right {
+    right: 8px;
+}
+
+.leg {
+    width: 6px;
+    height: 15px;
+    background: #4A90E2;
+    position: absolute;
+    top: 32px;
+    border-radius: 3px;
+    transform-origin: top center;
+}
+
+.leg.left {
+    left: 16px;
+}
+
+.leg.right {
+    right: 16px;
+}
+
+/* 等待状态 - 静止 */
+.idle .head,
+.idle .body,
+.idle .arm,
+.idle .leg {
+    animation: none;
+}
+
+/* 运行状态 - 跑步动画 */
+.running .arm.left {
+    animation: armSwing 0.4s ease-in-out infinite alternate;
+}
+
+.running .arm.right {
+    animation: armSwing 0.4s ease-in-out infinite alternate-reverse;
+}
+
+.running .leg.left {
+    animation: legSwing 0.4s ease-in-out infinite alternate;
+}
+
+.running .leg.right {
+    animation: legSwing 0.4s ease-in-out infinite alternate-reverse;
+}
+
+.running .body {
+    animation: bodyBounce 0.2s ease-in-out infinite;
+}
+
+/* 等待用户操作 - 停止 */
+.waiting .head {
+    animation: headShake 1s ease-in-out infinite;
+}
+
+.waiting .arm.left {
+    transform: rotate(-45deg);
+}
+
+.waiting .arm.right {
+    transform: rotate(45deg);
+}
+
+@keyframes armSwing {
+    from {
+        transform: rotate(-30deg);
+    }
+    to {
+        transform: rotate(30deg);
+    }
+}
+
+@keyframes legSwing {
+    from {
+        transform: rotate(-20deg);
+    }
+    to {
+        transform: rotate(20deg);
+    }
+}
+
+@keyframes bodyBounce {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        transform: translateX(-50%) translateY(-3px);
+    }
+}
+
+@keyframes headShake {
+    0%, 100% {
+        transform: translateX(-50%) rotate(0deg);
+    }
+    25% {
+        transform: translateX(-50%) rotate(-5deg);
+    }
+    75% {
+        transform: translateX(-50%) rotate(5deg);
+    }
+}
+
+#status-text {
+    display: none;
+}
+
+/* 不同状态的颜色 */
+.running .head,
+.running .body,
+.running .arm,
+.running .leg {
+    background: #4CAF50;
+}
+
+.waiting .head,
+.waiting .body,
+.waiting .arm,
+.waiting .leg {
+    background: #FF9800;
+}
+
+.idle .head,
+.idle .body,
+.idle .arm,
+.idle .leg {
+    background: #9E9E9E;
+}

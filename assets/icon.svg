@@ -1,0 +1,22 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="128" cy="128" r="120" fill="#4A90E2" opacity="0.9"/>
+
+  <!-- Character head -->
+  <circle cx="128" cy="80" r="30" fill="white"/>
+
+  <!-- Character body -->
+  <rect x="113" y="110" width="30" height="40" rx="5" fill="white"/>
+
+  <!-- Left arm -->
+  <rect x="85" y="115" width="10" height="30" rx="4" fill="white" transform="rotate(-20 90 115)"/>
+
+  <!-- Right arm -->
+  <rect x="161" y="115" width="10" height="30" rx="4" fill="white" transform="rotate(20 166 115)"/>
+
+  <!-- Left leg -->
+  <rect x="105" y="150" width="12" height="35" rx="4" fill="white" transform="rotate(-10 111 150)"/>
+
+  <!-- Right leg -->
+  <rect x="139" y="150" width="12" height="35" rx="4" fill="white" transform="rotate(10 145 150)"/>
+</svg>
